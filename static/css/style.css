@@ -1,0 +1,75 @@
+/* static/css/style.css */
+
+/* Custom Scrollbar Styles */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0f172a; /* tailwind slate-900 */
+}
+
+::-webkit-scrollbar-thumb {
+    background: #334155; /* tailwind slate-700 */
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #14b8a6; /* tailwind teal-500 (brand) */
+}
+
+/* Custom smooth scrolling to overwrite standard behavior smoothly if needed */
+html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #334155 #0f172a;
+}
+
+/* Base custom animations because Tailwind arbitrary class keyframes can get messy via CDN */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    opacity: 0; /* Important for initial state before animation runs */
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* Scroll Revealing Feature */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Sub-delays for elements within reveal or side-by-side elements */
+.delay-100 {
+    transition-delay: 100ms;
+}
+
+.delay-200 {
+    transition-delay: 200ms;
+}
+
+/* Project Card Hover Enhancements */
+.project-card {
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px -10px rgba(20, 184, 166, 0.3); /* brand-500 tint */
+    border-color: rgba(20, 184, 166, 0.5);
+}
